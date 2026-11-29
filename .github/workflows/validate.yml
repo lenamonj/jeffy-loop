@@ -17,6 +17,10 @@ jobs:
         # validator skips cleanly when the tool is absent, and a skip here
         # means the lint never runs anywhere before a release (P2-34).
         run: command -v shellcheck || sudo apt-get install -y shellcheck
+      - name: Ensure ruff is present
+        # Same reason: without it the validator skips the Python lint, and this
+        # leg is the only one that runs it.
+        run: command -v ruff || pipx install ruff==0.17.6
       - name: Run repo validator
         run: bash scripts/validate.sh
   validate-windows:

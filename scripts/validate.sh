@@ -200,6 +200,21 @@ else
   skip "shellcheck lint (shellcheck not on PATH)"
 fi
 
+# 5b. ruff lint of the Python sources, when ruff is available. A clone without
+#     ruff skips cleanly; the Linux CI leg installs it, so the lint cannot skip
+#     there. evals/ is excluded in pyproject.toml for the reason check 5 gives:
+#     a published receipt's files are not edited to satisfy a lint here.
+#     --no-cache keeps the run from leaving a .ruff_cache directory in the tree.
+if command -v ruff >/dev/null 2>&1; then
+  if ruff check --no-cache .; then
+    pass "Python sources lint clean (ruff)"
+  else
+    fault "ruff reported issues (see output above)"
+  fi
+else
+  skip "ruff lint (ruff not on PATH)"
+fi
+
 # 6. The jeffy skill's convergence-governance blocks survive edits: every
 #    marker below must appear in the skill file that now carries that block
 #    (the templates and iteration prompt live under skills/jeffy/references).

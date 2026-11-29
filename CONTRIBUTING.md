@@ -40,7 +40,7 @@ bash scripts/validate.sh
 
 It gates, among other things:
 
-- **Syntax and lint** - both installers and the Stop hook (`bash -n`, PowerShell parser, shellcheck).
+- **Syntax and lint** - both installers and the Stop hook (`bash -n`, PowerShell parser, shellcheck), and the Python sources (ruff).
 - **Skill integrity** - frontmatter, referenced paths, the governance markers that keep the envelope, ratchet, verify gate, run report, and convergence rules from silently regressing - including the `Command:` line the default plan hands the hook to run - and the iteration prompt's injection invariants.
 - **Behavior, not just parsing** - both installers and the Stop hook are exercised end to end, every gate proven able to fail. The full scenario list is below.
 
